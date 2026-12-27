@@ -1,3 +1,5 @@
+import random
+
 singleChars = {}
 doubleChars = {}
 
@@ -21,10 +23,18 @@ def probs_after(c):
     for key in probDict:
         probDict[key] = probDict[key] / count
         
-
     return probDict
 
-    
+def generate(start, length):
+    curr = start
+    generatedText = ""
+    for x in range(length):
+        probDict = probs_after(curr)
+        resList = random.choices(list(probDict.keys()), weights = probDict.values())
+        generatedText = generatedText + resList[0]
+        curr = generatedText[-1]
+
+    return start + generatedText   
 
 with open("input.txt", "r", encoding="utf-8") as file:
     text = file.read()
@@ -59,3 +69,5 @@ print(subsequent_char(' '))
 #and the same in a probability distribution
 print(probs_after('q'))
 print(sum(probs_after(' ').values()))
+
+print(generate('\n', 300))

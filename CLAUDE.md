@@ -26,9 +26,9 @@ At the start of every session, read PROGRESS.md and continue from there.
 - Answer "why" questions properly, then bring me back to the task.
 - End each stage with 4-5 quiz questions. Don't move on until I can explain the stage in my own words.
 - Tell me when something is worth committing. Help me shape the repo and README as we go.
-- At the end of each session, update PROGRESS.md. Be honest about what is still shaky.
+- Update PROGRESS.md every time a task or stage is finished, not only at the end of a session, because I open a new chat for each task or stage. Don't wait for me to ask. Each update says what was built, what I understood, what is still shaky (be honest), and the exact next task with any predictions still pending (never their answers).
 
-## Curriculum (about 75-105 hours)
+## Curriculum (about 65-90 hours)
 1. Counting-based next-character model: tokens, probabilities, sampling, loss.
 2. Tiny neural network with hand-written backprop, no ML libraries.
 3. Next-character network in PyTorch: embeddings, matrix multiplication, batches, training loop.
@@ -37,7 +37,6 @@ At the start of every session, read PROGRESS.md and continue from there.
 5. Looking inside it: plot attention, ablate a component, write up one finding.
 6. LoRA fine-tune of a small open-weight model that changes one behavior, with before/after measurements.
 7. Reinforcement learning: bandits, policy gradients, PPO, then a small RLHF-style run on my own model.
-8. Papers: read about 5 together, replicate one small result, list testable research questions.
 
 ## Stage 1, Task 1
 I save about 1 MB of plain text as input.txt (Tiny Shakespeare works), then write counts.py in plain Python. It prints the total and unique character counts, counts every adjacent character pair, and can show the 5 most common characters after any given one.

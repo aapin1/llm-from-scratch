@@ -1,7 +1,7 @@
 # Progress
 
 ## Current stage
-Stage 1: counting-based next-character model. Tasks 1-4 done (counts, probabilities, sampling, loss). Remaining: comment + commit loss(), the Stage 1 quiz, the README. Curriculum stage 8 (papers) removed by choice on 2026-12-27; the total is now about 65-90 hours.
+Stage 1 COMPLETE (quiz passed 2026-12-28). Remaining before Stage 2: write the README. Curriculum stage 8 (papers) removed by choice on 2026-12-27; the total is now about 65-90 hours.
 
 ## What I've built
 - Repo set up: CLAUDE.md, PROGRESS.md, .gitignore, .claude/settings.json, git initialized, .venv created.
@@ -10,7 +10,7 @@ Stage 1: counting-based next-character model. Tasks 1-4 done (counts, probabilit
   - probs_after(c): a dict {next_char: P(next | c)}, which sums to 1.
   - generate(start, length): samples a chain with random.choices, weighted by probs_after.
   - loss(): average negative log-likelihood. Builds a dict of dicts {c: probs_after(c)} once, then loops over the unique pairs in doubleChars, adding count * log P(nxt | c), and divides by the summed counts. Result: 2.4525.
-- Commits: 814498a (counts), 89a6fad (probabilities), 80fd39c (generator).
+- Commits: 814498a (counts), 89a6fad (probabilities), 80fd39c (generator), 881a3f0 (loss).
 
 ## Concepts I've got
 - Adjacent pairs overlap: N characters give N-1 pairs.
@@ -27,6 +27,9 @@ Stage 1: counting-based next-character model. Tasks 1-4 done (counts, probabilit
 - Perplexity = e^loss ≈ 11.6: as uncertain as a uniform choice among ~11.6 characters.
 - Repeating a term n times: add n * log p, not log(p * n). Caught when I put the count inside math.log.
 - Chained dict indexing: d[c][nxt].
+- Quiz: I explained counting vs summing with an example, greedy vs sampling, and that the bigram model's limit is one character of memory and a table that is counted, not learned.
+- Perplexity as a fair die: uniform over 65 = a 65-sided die (ln 65 = 4.17); bigram ≈ an 11.6-sided die; perfect = a 1-sided die (e^0 = 1).
+- An unseen pair: the code throws a KeyError at the lookup, and mathematically -log P → ∞ as P → 0, so one unseen pair makes the whole loss infinite.
 - dict.keys() returns a view that can't be indexed. Wrap it in list(). I read the traceback's last line to find this.
 
 ## Concepts still shaky
@@ -36,12 +39,13 @@ Stage 1: counting-based next-character model. Tasks 1-4 done (counts, probabilit
 - I skipped the predictions before running loss() and needed prompting. Do the predictions first.
 - First loss draft overwrote the total (= instead of +=). Same family as the forgotten returns: check what accumulates.
 - I needed the toy example (text "aab") to see what the per-character distribution was for. Worth asking again in the quiz.
+- Quiz slips: I said 'ln(0) is 1' (it's ln(1) = 0; ln(0) → -∞), first said '-log(0) is 1', and said 'lower probability is better' when I meant lower loss/perplexity. Watch loss vs probability wording.
+- I first described perplexity as 'how surprised' (that's the loss); it's e^loss = the effective number of choices.
 - I got the countPairs number conceptually (sum of pair counts) but didn't state the exact value (N-1 = 1,115,393).
 - Commit messages: I wrote "Bigram model finished" (a status). Aim for what the code does.
 - Earlier: off-by-one in loop bounds, and reusing a variable name for a different type.
 
 ## Next task
-1. Add comments to loss(), check that countPairs prints N-1, and commit (git status/diff first; the message says what the code does).
-2. Stage 1 quiz: 4-5 questions covering counting vs summing, why sampling beats greedy, why logs, what the loss measures, and perplexity. One should be a break-it: what happens to the loss if a pair in the evaluation text never appeared in the counts (P = 0)? Prediction pending.
-3. Shape the README with me (what the repo is, Stage 1 results: loss 2.45 vs uniform 4.17, a sample of the generated text).
-4. Then Stage 2: a tiny neural network with hand-written backprop.
+1. Write README.md with my tutor's help: what the repo is (an LLM from scratch, aimed at AI safety foundations), the stage roadmap, and Stage 1 results (loss 2.45 vs uniform 4.17, perplexity ≈ 11.6, a sample of generated text), plus how to run it. I write it; the tutor reviews. Then commit (imperative message, e.g. "Add ...").
+2. Optional bonus still pending (no answer given yet): with 65 characters, how many possible 5-character contexts exist, and how does that compare with the ~1.1M characters of text? What does that say about counting longer contexts?
+3. Then Stage 2: a tiny neural network with hand-written backprop, no ML libraries.

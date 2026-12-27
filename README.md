@@ -1,0 +1,1 @@
+I'm creating an LLM from scratch, and then experimenting with fine-tuning and reinforcement learning. This'll help me understand the architecture on a foundational level so that I do some cool projects later on!

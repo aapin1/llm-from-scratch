@@ -10,6 +10,21 @@ def subsequent_char(c):
     maxOccurList = sorted(maxOccurDict.items(), reverse=True, key=lambda item: item[1])
     return maxOccurList[:5]
 
+def probs_after(c):
+    count = 0
+    probDict = {}
+    for key in doubleChars:
+        if (key[0] == c):
+            count = count + doubleChars[key]
+            probDict[key[1]] = doubleChars[key]
+    
+    for key in probDict:
+        probDict[key] = probDict[key] / count
+        
+
+    return probDict
+
+    
 
 with open("input.txt", "r", encoding="utf-8") as file:
     text = file.read()
@@ -41,3 +56,6 @@ print(totalUC)
 print(subsequent_char('q'))
 #most common subsequent letters of ' ' (a space)
 print(subsequent_char(' '))
+#and the same in a probability distribution
+print(probs_after('q'))
+print(sum(probs_after(' ').values()))

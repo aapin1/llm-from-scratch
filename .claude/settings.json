@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(**/*.py)",
+      "Edit(**/*.ipynb)"
+    ]
+  }
+}
